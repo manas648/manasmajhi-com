@@ -19,7 +19,7 @@ import { formatDate, SITE_URL } from "@/lib/utils";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Manas Majhi" },
+  title: { absolute: "Manas Majhi — Opportunity Shapes Outcomes" },
   description:
     "Essays on opportunity, hiring, India, and the systems that shape lives — by Manas Majhi, founder of Majhi Group and Majhi OS.",
 };
