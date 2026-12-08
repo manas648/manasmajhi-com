@@ -2,34 +2,34 @@ import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/utils";
 
 export default function robots(): MetadataRoute.Robots {
+  const publicSiteRules = [
+    { userAgent: "GPTBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "ChatGPT-User", allow: "/", disallow: ["/api/"] },
+    { userAgent: "ClaudeBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Google-Extended", allow: "/", disallow: ["/api/"] },
+    { userAgent: "PerplexityBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Bytespider", allow: "/", disallow: ["/api/"] },
+    { userAgent: "CCBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Amazonbot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "cohere-ai", allow: "/", disallow: ["/api/"] },
+    { userAgent: "anthropic-ai", allow: "/", disallow: ["/api/"] },
+    { userAgent: "OAI-SearchBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Meta-ExternalAgent", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Applebot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Applebot-Extended", allow: "/", disallow: ["/api/"] },
+    { userAgent: "DuckAssistBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "YouBot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "Diffbot", allow: "/", disallow: ["/api/"] },
+    { userAgent: "facebookexternalhit", allow: "/", disallow: ["/api/"] },
+    {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/api/"],
+    },
+  ];
+
   return {
-    rules: [
-      // Explicitly allow major AI crawlers
-      { userAgent: "GPTBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "ClaudeBot", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "Bytespider", allow: "/" },
-      { userAgent: "CCBot", allow: "/" },
-      { userAgent: "Amazonbot", allow: "/" },
-      { userAgent: "cohere-ai", allow: "/" },
-      { userAgent: "anthropic-ai", allow: "/" },
-      { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "Meta-ExternalAgent", allow: "/" },
-      { userAgent: "Applebot", allow: "/" },
-      { userAgent: "Applebot-Extended", allow: "/" },
-      { userAgent: "DuckAssistBot", allow: "/" },
-      { userAgent: "YouBot", allow: "/" },
-      { userAgent: "Diffbot", allow: "/" },
-      { userAgent: "facebookexternalhit", allow: "/" },
-      // Default: allow all, block internal API routes only
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"],
-      },
-    ],
+    rules: publicSiteRules,
     sitemap: [
       `${SITE_URL}/sitemap.xml`,
       `${SITE_URL}/image-sitemap.xml`,
