@@ -10,7 +10,7 @@ import { useEffect } from "react";
  */
 export function SchemaDeduplicator() {
   useEffect(() => {
-    ["schema-person", "schema-website", "schema-organization"].forEach((id) => {
+    ["schema-person", "schema-website"].forEach((id) => {
       const elements = document.querySelectorAll(`script#${id}`);
       for (let i = 1; i < elements.length; i++) {
         elements[i].parentNode?.removeChild(elements[i]);
