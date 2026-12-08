@@ -6,6 +6,7 @@ export interface FAQ {
 export interface Essay {
   slug: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
   date: string;
   dateModified?: string;
@@ -25,6 +26,7 @@ export interface Essay {
 export interface EssayMeta {
   slug: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
   date: string;
   dateModified?: string;
