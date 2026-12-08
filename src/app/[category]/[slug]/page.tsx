@@ -1,9 +1,6 @@
 import { notFound } from "next/navigation";
 import { permanentRedirect } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import { remark } from "remark";
-import remarkHtml from "remark-html";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   getEssayBySlug,
@@ -87,9 +84,18 @@ function metaDesc(text: string): string {
 }
 
 function renderContent(content: string): string {
-  // Preserve the site's legacy double-chevron pull-quote syntax as a Markdown quote.
-  const markdown = content.replace(/^>>\s?/gm, "> ");
-  return String(remark().use(remarkHtml).processSync(markdown));
+  return content
+    .replace(/^# (.+)$/gm, "<h1>$1</h1>")
+    .replace(/^## (.+)$/gm, "<h2>$1</h2>")
+    .replace(/^### (.+)$/gm, "<h3>$1</h3>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
+    .replace(/^>> (.+)$/gm, '<p class="pull-quote">$1</p>')
+    .replace(/^> (.+)$/gm, "<blockquote>$1</blockquote>")
+    .replace(/^---$/gm, "<hr>")
+    .replace(/\n\n/g, "</p><p>")
+    .replace(/^(?!<[h|b|e|s|u|o|p|h])(.+)/gm, "<p>$1</p>");
 }
 
 export default async function EssayPage({ params }: Props) {
@@ -111,15 +117,24 @@ export default async function EssayPage({ params }: Props) {
 
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(essay.title)}&category=${encodeURIComponent(CATEGORY_LABELS[essay.category])}`;
 
+  // Only mark as OpinionNewsArticle for pure opinion categories.
+  // Frameworks, hiring, analysis, and regional essays are reference/informational content —
+  // OpinionNewsArticle signals suppress AI citation probability on these pages.
+  const opinionCategories = new Set(["philosophy", "travel"]);
+  const articleSchemaType = opinionCategories.has(essay.category)
+    ? ["Article", "OpinionNewsArticle"]
+    : "Article";
+
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": articleSchemaType,
     "@id": `${SITE_URL}/${essay.category}/${slug}`,
     headline: essay.title,
     description: essay.excerpt,
     image: essay.coverImage || ogImage,
     inLanguage: essay.category === "odia" ? "or" : "en",
     keywords: essay.tags.join(", "),
+    genre: "Opinion",
     articleSection: CATEGORY_LABELS[essay.category],
     author: {
       "@type": "Person",
@@ -130,6 +145,8 @@ export default async function EssayPage({ params }: Props) {
       sameAs: [
         "https://www.linkedin.com/in/manasmajhi",
         "https://twitter.com/manasmajhi",
+        "https://majhigroup.com",
+        "https://majhi.tech",
         "https://www.wikidata.org/wiki/Q140134809",
         "https://www.crunchbase.com/person/manas-majhi",
       ],
@@ -282,14 +299,12 @@ export default async function EssayPage({ params }: Props) {
           return heroImage ? (
             <div className="px-6 lg:px-8 pb-10">
               <div className="max-w-3xl mx-auto">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={heroImage}
                   alt={essay.coverImageCaption || essay.title}
-                  width={1200}
-                  height={600}
-                  priority
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  className="w-full h-auto rounded-2xl object-cover"
+                  className="w-full rounded-2xl"
+                  style={{ aspectRatio: "2/1", objectFit: "cover" }}
                 />
                 {(essay.coverImageCaption || essay.coverImageCredit) && (
                   <p className="mt-2 text-xs text-muted-foreground italic text-center">
