@@ -42,6 +42,7 @@ export function getEssayBySlug(slug: string): Essay | null {
     return {
       slug,
       title: data.title || slug,
+      seoTitle: data.seoTitle || undefined,
       excerpt: data.excerpt || "",
       date: data.date ? new Date(data.date).toISOString().split("T")[0] : "",
       dateModified: data.dateModified ? new Date(data.dateModified).toISOString().split("T")[0] : undefined,
