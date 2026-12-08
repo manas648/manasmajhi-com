@@ -88,7 +88,7 @@ function metaDesc(text: string): string {
 
 function renderContent(content: string): string {
   // Preserve the site's legacy double-chevron pull-quote syntax as a Markdown quote.
-  const markdown = content.replace(/^>>\\s?/gm, "> ");
+  const markdown = content.replace(/^>>\s?/gm, "> ");
   return String(remark().use(remarkHtml).processSync(markdown));
 }
 
