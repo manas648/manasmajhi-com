@@ -132,9 +132,6 @@ const personSchema = {
     },
   ],
   sameAs: [
-    "https://manasmajhi.com",
-    "https://majhigroup.com",
-    "https://majhi.tech",
     "https://www.linkedin.com/in/manasmajhi",
     "https://twitter.com/manasmajhi",
     "https://instagram.com/manas.majhi56",
