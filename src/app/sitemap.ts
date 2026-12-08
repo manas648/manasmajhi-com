@@ -21,51 +21,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const essays = getAllEssayMeta();
 
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/start-here`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/writing`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/books`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/work`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/timeline`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+    { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/start-here`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/writing`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/featured`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/books`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/work`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/timeline`, changeFrequency: "monthly", priority: 0.6 },
     {
       url: `${SITE_URL}/elsewhere`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
       images: [
@@ -97,75 +62,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${SITE_URL}/elsewhere/manas-majhi-goa-coast.jpg`,
       ],
     },
-    {
-      url: `${SITE_URL}/recognition`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/library`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/all`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/work-with-me`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/whitepaper`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/the-map`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/now`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/always-learning`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/beyond-work`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/editorial-standards`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${SITE_URL}/lexicon`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+    { url: `${SITE_URL}/recognition`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/library`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/all`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/work-with-me`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/whitepaper`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/the-map`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/now`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/always-learning`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/beyond-work`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/editorial-standards`, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE_URL}/lexicon`, changeFrequency: "monthly", priority: 0.8 },
     ...categories.map((cat) => ({
       url: `${SITE_URL}/${cat}`,
-      lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
@@ -176,8 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(essay.dateModified || essay.date),
     changeFrequency: "monthly" as const,
     priority: essay.featured ? 0.9 : 0.7,
-    // Note: Unsplash coverImage URLs contain unescaped & — omit from sitemap
-    // to prevent XML parse errors. Images covered by /image-sitemap.xml.
+    // Image URLs are managed in /image-sitemap.xml.
   }));
 
   return [...staticPages, ...essayPages];
