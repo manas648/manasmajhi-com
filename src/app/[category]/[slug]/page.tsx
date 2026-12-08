@@ -53,10 +53,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : [{ url: ogUrl, width: 1200, height: 630, alt: essay.title }];
 
   return {
-    title: essay.title,
+    title: essay.seoTitle || essay.title,
     description: metaDesc(essay.excerpt),
     openGraph: {
-      title: `${essay.title} — ${SITE_NAME}`,
+      title: essay.seoTitle || `${essay.title} — ${SITE_NAME}`,
       description: essay.excerpt,
       type: "article",
       publishedTime: essay.date,
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: essay.title,
+      title: essay.seoTitle || essay.title,
       description: essay.excerpt,
       images: [essay.coverImage || ogUrl],
     },
